@@ -842,3 +842,150 @@ input, select { font-family: inherit; }
 @media (max-width: 700px) {
   .skill-cards, .skill-cards-five { grid-template-columns: 1fr; }
 }
+
+/* ---------- 总览首页：前端 Agent 概览区 ---------- */
+.page-home .section.ov-agents { padding-top: 10px; }
+.ov-agents .eyebrow { color: var(--blue-2); }
+
+.ov-agent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov-agent-item { display: flex; min-width: 0; }
+
+.ov-agent-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 26px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 4px 18px rgba(27, 107, 255, .06);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  overflow-wrap: break-word;
+}
+.ov-agent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(27, 107, 255, .4);
+}
+
+/* 强调色：仅作用于本板块；深色文字用于满足小号文本 AA */
+.ov-agent-blue {
+  --ov-agent-accent: var(--blue-1);
+  --ov-agent-ink: var(--blue-3);
+  --ov-agent-tint: rgba(27, 107, 255, .08);
+  --ov-agent-tint-border: rgba(27, 107, 255, .28);
+  --ov-agent-watermark: rgba(27, 107, 255, .07);
+}
+.ov-agent-purple {
+  --ov-agent-accent: #6c4cf1;
+  --ov-agent-ink: #5a38e0;
+  --ov-agent-tint: rgba(108, 76, 241, .08);
+  --ov-agent-tint-border: rgba(108, 76, 241, .30);
+  --ov-agent-watermark: rgba(108, 76, 241, .07);
+}
+.ov-agent-green {
+  --ov-agent-accent: var(--ok);
+  --ov-agent-ink: #067a55;
+  --ov-agent-tint: rgba(14, 170, 119, .08);
+  --ov-agent-tint-border: rgba(14, 170, 119, .30);
+  --ov-agent-watermark: rgba(14, 170, 119, .07);
+}
+
+.ov-agent-no {
+  position: absolute;
+  right: 14px;
+  top: 2px;
+  font-family: var(--mono);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ov-agent-watermark);
+  pointer-events: none;
+  user-select: none;
+}
+.ov-agent-tag {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border: 1px solid var(--ov-agent-tint-border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ov-agent-ink);
+  background: var(--ov-agent-tint);
+}
+.ov-agent-name {
+  position: relative;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+.ov-agent-desc {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.ov-agent-feats {
+  margin: 16px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.ov-agent-feats li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.ov-agent-feats li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--ov-agent-accent);
+  flex-shrink: 0;
+}
+.ov-agent-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  min-width: 88px;
+  min-height: 36px;
+  color: var(--blue-2);
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.ov-agent-cta:hover {
+  color: var(--blue-3);
+  background: rgba(27, 107, 255, .06);
+  border-color: var(--blue-1);
+}
+.ov-agent-cta:focus-visible {
+  outline: 2px solid var(--blue-2);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .ov-agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ov-agent-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ov-agent-card { padding: 22px 20px 20px; }
+  .ov-agent-no { font-size: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-agent-card,
+  .ov-agent-cta { transition: none; }
+  .ov-agent-card:hover { transform: none; }
+}
