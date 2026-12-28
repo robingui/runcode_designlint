@@ -1,8 +1,30 @@
-import { products, skillGroups, skillTotal } from '../data.js'
+import { products, skillGroups, skillTotal, frontendAgents } from '../data.js'
 
 const skillGroupCount = skillGroups.length
+const AGENT_ACCENTS = ['blue', 'purple', 'green']
+
+function hasAgentFields(a) {
+  return (
+    a &&
+    typeof a.no === 'string' && a.no.trim() !== '' &&
+    typeof a.tag === 'string' && a.tag.trim() !== '' &&
+    typeof a.name === 'string' && a.name.trim() !== '' &&
+    typeof a.desc === 'string' && a.desc.trim() !== '' &&
+    Array.isArray(a.feats) && a.feats.length > 0 &&
+    a.feats.every((f) => typeof f === 'string' && f.trim() !== '') &&
+    typeof a.cta === 'string' && a.cta.trim() !== '' &&
+    typeof a.target === 'string' && a.target.trim() !== ''
+  )
+}
 
 export default function Overview({ onNavigate }) {
+  const agents = (Array.isArray(frontendAgents) ? frontendAgents : [])
+    .filter(hasAgentFields)
+    .map((a) => ({
+      ...a,
+      accent: AGENT_ACCENTS.includes(a.accent) ? a.accent : 'blue',
+    }))
+
   return (
     <main className="fade-in page-home">
       {/* Hero */}
@@ -63,6 +85,46 @@ export default function Overview({ onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* 前端 Agent 概览区 */}
+      {agents.length > 0 && (
+        <section id="ov-agents" className="section ov-agents" aria-labelledby="ov-agents-title">
+          <div className="container">
+            <div className="section-head">
+              <div className="eyebrow">Frontend Agents</div>
+              <h2 id="ov-agents-title" className="section-title">前端 Agent 概览</h2>
+              <p className="section-desc">
+                覆盖规范审查修复、页面编码与专项任务的前端 Agent，直接在真实项目中产出可交付结果。
+              </p>
+            </div>
+            <ul className="ov-agent-grid" role="list">
+              {agents.map((a) => (
+                <li className="ov-agent-item" key={a.target}>
+                  <article className={`ov-agent-card ov-agent-${a.accent}`}>
+                    <span className="ov-agent-no" aria-hidden="true">{a.no}</span>
+                    <span className="ov-agent-tag">{a.tag}</span>
+                    <h3 className="ov-agent-name">{a.name}</h3>
+                    <p className="ov-agent-desc">{a.desc}</p>
+                    <ul className="ov-agent-feats" role="list">
+                      {a.feats.map((f, i) => (
+                        <li key={`${a.target}-${i}`}>{f}</li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm ov-agent-cta"
+                      onClick={() => onNavigate(a.target)}
+                    >
+                      {a.cta}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Skills 概览 */}
       <section className="section" style={{ paddingTop: 10 }}>

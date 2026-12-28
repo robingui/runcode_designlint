@@ -124,3 +124,36 @@ export const products = [
     feats: ['Angular → React 迁移', '各领域组件库 Skills', '前端代码重构'],
   },
 ]
+
+export const frontendAgents = [
+  {
+    no: '01',
+    tag: '审查与修复 Agent',
+    name: 'RunCode-DesignLint',
+    desc: '设计规范审查与自动修复 Agent。对项目执行全量规范扫描，定位问题并自动修复，修复结果以 PR 形式回流代码仓库。',
+    feats: ['项目级全量规范扫描', '问题分级与代码定位', '自动修复并提交 PR 闭环'],
+    cta: '查看 DesignLint',
+    target: 'designlint',
+    accent: 'blue',
+  },
+  {
+    no: '02',
+    tag: '编码 Agent',
+    name: 'RunCode Pinpoint',
+    desc: '浏览器里的前端编码 Agent。点选页面元素、用自然语言描述修改需求，AI 自动定位源码并完成改码，改完即时预览。',
+    feats: ['点选元素 · 自然语言改码', 'AI 自动定位源码文件与行号', '浏览器即时预览，无需切换编辑器'],
+    cta: '查看 Pinpoint',
+    target: 'pinpoint',
+    accent: 'purple',
+  },
+  {
+    no: '03',
+    tag: '专项任务 Agent',
+    name: 'RunCode Skills Agent',
+    desc: '由专项 Skills 驱动的前端任务 Agent。覆盖 Angular → React 迁移、企业组件库代码生成与组件重构等场景。',
+    feats: ['Angular → React 迁移', '企业组件库代码生成', '复杂度量化分析与重构'],
+    cta: '查看 Skills',
+    target: 'skills',
+    accent: 'green',
+  },
+]
